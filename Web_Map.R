@@ -42,8 +42,10 @@ web_map <- leaflet() |>
   # Set initial view
   setView(lng = -4.200000, lat = 51.050000, zoom = 10) |>
 
-  # Base maps (User can toggle between these). Neither needs an API key.
+  # Base maps (User can toggle between these). None needs an API key.
+  # The grey map makes the heatmap, slope and aspect colours easier to read.
   addProviderTiles(providers$OpenStreetMap, group = "OpenStreetMap") |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas, group = "Grey Map") |>
   addProviderTiles(providers$Esri.WorldImagery, group = "Satellite Imagery") |>
 
   # River Torridge
@@ -86,7 +88,7 @@ web_map <- leaflet() |>
 
   ## Layer control
   addLayersControl(
-    baseGroups = c("OpenStreetMap", "Satellite Imagery"),
+    baseGroups = c("OpenStreetMap", "Grey Map", "Satellite Imagery"),
     overlayGroups = c("River Torridge", "Bridges", "LW Clusters", "Heatmap",
                       "Nearest Distance", "LW Catchers", "Aspect", "Slope"),
     options = layersControlOptions(collapsed = FALSE)
