@@ -13,24 +13,18 @@ The study focused on the River Torridge in Devon, England, a catchment character
 The primary spatial data included the shapefile representing the river channel centreline (RiverTorridge.shp) and a dataset of road bridges in Devon (DevonBridges.csv). Additionally, a high-resolution Digital Terrain Model (DTM) for River Torridge(DTM_Torridge.tif) was also used for topographic analysis.
 
 ## Scripts
-These are the R scripts for the Shiny app:
-- App.R
-- Global.R
-- Sever_Function.R
-- Global.R
+- Web_Map.R builds the interactive web map from the data files in this repository and saves it as a static page in the docs folder, which GitHub Pages publishes.
 
-Open the web app at https://largewood.michaelopeoluwa.com. It could take some seconds to load.
+Open the web app at https://largewood.michaelopeoluwa.com.
 
-## How to Run the Shiny App in RStudio
-- Open RStudio and run the following in the console:
+## How to Rebuild the Web Map
+- Open RStudio, set the project folder as the working directory and install the packages:
 
   ```r
-  library("shiny")
-  runGitHub("Large-Wood-Debris-Mitigation", "opeolumike")
-- The interactive map will display in the "Viewer" tab.
-- Click the "Show in new window" icon just below the "Plots" above the interactive map.
-- The interactive map will display on your browser.
-- You can turn on and off each layer on the map.
+  install.packages(c("leaflet", "sf", "terra", "RColorBrewer", "htmlwidgets"))
+  ```
+- Run `Web_Map.R`.
+- Open `docs/index.html` in a browser. You can turn each layer on and off.
 
 ## Results
 The spatial distribution of Large Wood (LW) across the River Torridge catchment was found to be non-random, exhibiting distinct patterns of accumulation rather than uniform dispersion.
